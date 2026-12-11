@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-220149-8A53-GeneralizedSnakeOrderPolytopeEhrhartPositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\in\\mathbb Z_{\\ge 0}$ and let $w=\\varepsilon a_1\\cdots a_n$ be any generalized snake word with $a_j\\in\\{L,R\\}$ for $1\\le j\\le n$. Write $P(w)$ for its generalized snake poset and $L(w;t)\\in\\mathbb Q[t]$ for the Ehrhart polynomial of the order polytope $\\mathcal O(P(w))$. It is the unique polynomial satisfying $L(w;t)=\\#(t\\mathcal O(P(w))\\cap\\mathbb Z^{2n+4})$ for every $t\\in\\mathbb Z_{\\ge 0}$.\n\nIs $[t^k]L(w;t)\\ge 0$ for every such $w$ and every $k\\in\\mathbb Z_{\\ge 0}$?",
+          "title": "Ehrhart positivity of generalized snake order polytopes",
+          "value": "The question asks whether all ordinary monomial coefficients of the Ehrhart polynomial are nonnegative for this family of order polytopes."
+        },
+        "zh": {
+          "statement": "取任意 $n\\in\\mathbb Z_{\\ge 0}$ 和任意广义蛇形词 $w=\\varepsilon a_1\\cdots a_n$，其中对每个 $1\\le j\\le n$ 都有 $a_j\\in\\{L,R\\}$。记 $P(w)$ 为相应的广义蛇形偏序集，记 $L(w;t)\\in\\mathbb Q[t]$ 为序多面体 $\\mathcal O(P(w))$ 的 Ehrhart 多项式。它是对每个 $t\\in\\mathbb Z_{\\ge 0}$ 都满足 $L(w;t)=\\#(t\\mathcal O(P(w))\\cap\\mathbb Z^{2n+4})$ 的唯一多项式。\n\n对每个这样的 $w$ 和每个 $k\\in\\mathbb Z_{\\ge 0}$，是否都有 $[t^k]L(w;t)\\ge 0$？",
+          "title": "广义蛇形偏序集的序多面体的 Ehrhart 非负性",
+          "value": "这一问题考察该族序多面体的 Ehrhart 多项式在通常的单项式基底下是否每个系数都非负。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eon Lee",
+          "Andrés R. Vindas-Meléndez",
+          "Zhi Wang"
+        ],
+        "locator": "Section Five, Conjecture Five dot Two, page twenty-nine.",
+        "path": "README.md",
+        "prior_credit": "Lee, Vindas-Meléndez, and Wang state the conjecture after observing Ehrhart positivity in their computations.",
+        "revision": "8ca2ae885429e472efa1d5e5b81f8fbb6b3cdcfc",
+        "sha256": "e1c950731c079c7f78aded76d6651044d2067f382fc7d101fcded9fe7ef4be47"
+      },
+      "state": "preparing",
+      "target_digest": "893c4e3a1cc9ec120c930b557eb30714729788324da906cc73da37fae9a30406"
+    }
+  }
 }
