@@ -24,6 +24,30 @@
           "value": "这一问题考察该族序多面体的 Ehrhart 多项式在通常的单项式基底下是否每个系数都非负。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty word yields the starting diamond. A dilation by zero contains only the origin. The constant coefficient is included and the coefficients past the coordinate count vanish.",
+        "correspondence": {
+          "conclusion": "The Lean proposition asks whether every ordinary monomial coefficient of the rational Ehrhart polynomial is at least zero.",
+          "correspondence": "Preserving the generating covers is equivalent to preserving the partial order. A dilate point is an admissible integer assignment. Its distinct values and ordered ranks give the binomial counting formula, and equality at every natural input identifies the polynomial.",
+          "definitions": "Definitions Two dot One and Two dot Two determine the words and covers. Subsections Two dot Two and Two dot Three define order polytopes and the counting polynomial, respectively. The frozen target represents the polynomial through ordered coordinate ranks.",
+          "hypotheses": "The word consists of the fixed initial empty symbol followed by any finite list of left or right letters. Each natural coefficient index is included and the rational coefficients use the ordinary order.",
+          "reviewer": "site-review-HAnVxMvaEEROUQowL0T6kB5hjRhqvmqjVPJHfF07ugA",
+          "scope": "The review covers the complete independent positivity conjecture. The paper separately asks a suffix-swap comparison for positive degrees and presents a regular snake case as a step in a proposed proof strategy.",
+          "source_statement": "Conjecture Five dot Two on page twenty-nine of the second arXiv version asks whether all ordinary coefficients of the Ehrhart polynomial of every generalized snake order polytope are nonnegative."
+        },
+        "dependencies": "The target imports Mathlib and defines the word, cover list, and polynomial within the frozen file. The fixed upstream counting declarations corroborate the mathematical correspondence. The original authors supply the conjecture and the geometric definitions.",
+        "domains": "The word length, dilation parameter, and coefficient index range over natural numbers. The coordinates are indexed by the label range of the poset, and coefficients of the Ehrhart polynomial are rational.",
+        "evidence": {
+          "audit_sha256": "60585332c6658f9f9d4cff11c420801fac7899d993b8ad290c6ede5b87692edc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "643449f8bacaca0d9c7cd62f4c4e58db265e8ac33295221f2027367af1065b2a"
+        },
+        "nonvacuity": "Every finite word determines the stipulated polytope, and admissible assignments always exist through the zero assignment. The universal statement concerns the coefficients of these definite polynomials.",
+        "preparer": "site-publication-8ca2ae885429e472efa1d5e5b81f8fbb6b3cdcfc",
+        "reviewer": "site-review-HAnVxMvaEEROUQowL0T6kB5hjRhqvmqjVPJHfF07ugA",
+        "source_sha256": "e1c950731c079c7f78aded76d6651044d2067f382fc7d101fcded9fe7ef4be47",
+        "target_digest": "893c4e3a1cc9ec120c930b557eb30714729788324da906cc73da37fae9a30406"
+      },
       "source": {
         "authors": [
           "Eon Lee",
@@ -36,7 +60,7 @@
         "revision": "8ca2ae885429e472efa1d5e5b81f8fbb6b3cdcfc",
         "sha256": "e1c950731c079c7f78aded76d6651044d2067f382fc7d101fcded9fe7ef4be47"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "893c4e3a1cc9ec120c930b557eb30714729788324da906cc73da37fae9a30406"
     }
   }

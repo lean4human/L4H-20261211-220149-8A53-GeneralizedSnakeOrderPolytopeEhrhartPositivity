@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\in\\mathbb Z_{\\ge 0}$ and let $w=\\varepsilon a_1\\cdots a_n$ be any generalized snake word with $a_j\\in\\{L,R\\}$ for $1\\le j\\le n$.",
+      "id": "all-snake-words",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (w : List GeneralizedSnakeOrder.Letter) (k : ℕ),\n    0 ≤ (GeneralizedSnakeOrder.polynomial w).coeff k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Construct $P(w)$ on $\\{0,\\ldots,2n+3\\}$. Begin with the covers $1\\prec 0$, $2\\prec 0$, $3\\prec 1$, and $3\\prec 2$.",
+      "id": "initial-cover-relations",
+      "lean_fragment": "def GeneralizedSnakeOrder.coverLabels (w : List GeneralizedSnakeOrder.Letter) : List (ℕ × ℕ) :=\n  [(1, 0), (2, 0), (3, 1), (3, 2)] ++ GeneralizedSnakeOrder.addedCovers 1 none w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At step $j$ for $1\\le j\\le n$, add elements $2j+2$ and $2j+3$ and the covers $2j+3\\prec 2j+1$, $2j+3\\prec 2j+2$, and $2j+2\\prec u_j$.",
+      "id": "recursive-vertices-and-covers",
+      "lean_fragment": "    [(2 * n + 3, 2 * n + 1), (2 * n + 3, 2 * n + 2), (2 * n + 2, upper)] ++\n      GeneralizedSnakeOrder.addedCovers (n + 1) (some a) rest",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $u_j=2j-1$ if $j=1$ and $a_1=L$, or if $j\\ge 2$ and $a_{j-1}\\ne a_j$. Set $u_j=2j$ in all other cases.",
+      "id": "attachment-rule",
+      "lean_fragment": "  | n, previous, a :: rest =>\n    let upper := if previous = none then\n        if a = .L then 2 * n - 1 else 2 * n\n      else if previous = some a then 2 * n else 2 * n - 1\n    [(2 * n + 3, 2 * n + 1), (2 * n + 3, 2 * n + 2), (2 * n + 2, upper)] ++\n      GeneralizedSnakeOrder.addedCovers (n + 1) (some a) rest",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "These covers generate the partial order. The order polytope $\\mathcal O(P(w))$ consists of the points in $[0,1]^{2n+4}$ satisfying $x_a\\le x_b$ whenever $a\\prec b$ is a cover.",
+      "id": "order-polytope",
+      "lean_fragment": "  let d := 2 * n + 3 + 1\n  let edges : List (Fin d × Fin d) :=\n    labels.map fun (a, b) => (Fin.ofNat _ a, Fin.ofNat _ b)\n  ∑ j : Fin (d + 1),\n    C ((Nat.card {f : Fin d → Fin j //\n        (∀ e ∈ edges, f e.1 ≤ f e.2) ∧ Function.Surjective f} : ℚ) /\n        (j.val.factorial : ℚ)) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is the unique polynomial satisfying $L(w;t)=\\#(t\\mathcal O(P(w))\\cap\\mathbb Z^{2n+4})$ for every $t\\in\\mathbb Z_{\\ge 0}$.",
+      "id": "ehrhart-counting-polynomial",
+      "lean_fragment": "noncomputable def GeneralizedSnakeOrder.polynomialFromCovers (n : ℕ) (labels : List (ℕ × ℕ)) :\n    ℚ[X] :=\n  let d := 2 * n + 3 + 1\n  let edges : List (Fin d × Fin d) :=\n    labels.map fun (a, b) => (Fin.ofNat _ a, Fin.ofNat _ b)\n  ∑ j : Fin (d + 1),\n    C ((Nat.card {f : Fin d → Fin j //\n        (∀ e ∈ edges, f e.1 ≤ f e.2) ∧ Function.Surjective f} : ℚ) /\n        (j.val.factorial : ℚ)) *\n      (descPochhammer ℚ j).comp (X + C 1)\n\nnoncomputable def GeneralizedSnakeOrder.polynomial (w : List GeneralizedSnakeOrder.Letter) : ℚ[X] :=\n  GeneralizedSnakeOrder.polynomialFromCovers w.length (GeneralizedSnakeOrder.coverLabels w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $[t^k]L(w;t)\\ge 0$ for every such $w$ and every $k\\in\\mathbb Z_{\\ge 0}$?",
+      "id": "nonnegative-ordinary-coefficients",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (w : List GeneralizedSnakeOrder.Letter) (k : ℕ),\n    0 ≤ (GeneralizedSnakeOrder.polynomial w).coeff k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8ca2ae885429e472efa1d5e5b81f8fbb6b3cdcfc",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture asks whether every ordinary monomial coefficient of the Ehrhart polynomial is nonnegative for every generalized snake order polytope. It covers every finite snake word, including the empty word.",
+      "credit": "Eon Lee, Andrés R. Vindas-Meléndez, and Zhi Wang state this conjecture in Section Five of the second version of their paper, on page twenty-nine. They credit von Bell and coauthors for the snake word and poset definitions and Stanley for the order polytope construction.",
+      "motivation": "When a lattice polytope is dilated by whole numbers, its lattice-point counts are given by an Ehrhart polynomial. The authors observed empirically that the ordinary coefficients were nonnegative for order polytopes of generalized snake posets.",
+      "statement": "Let $n\\in\\mathbb Z_{\\ge 0}$ and let $w=\\varepsilon a_1\\cdots a_n$ be any generalized snake word with $a_j\\in\\{L,R\\}$ for $1\\le j\\le n$. Write $P(w)$ for its generalized snake poset and $L(w;t)\\in\\mathbb Q[t]$ for the Ehrhart polynomial of the order polytope $\\mathcal O(P(w))$. It is the unique polynomial satisfying $L(w;t)=\\#(t\\mathcal O(P(w))\\cap\\mathbb Z^{2n+4})$ for every $t\\in\\mathbb Z_{\\ge 0}$.\n\nIs $[t^k]L(w;t)\\ge 0$ for every such $w$ and every $k\\in\\mathbb Z_{\\ge 0}$?",
+      "title": "Ehrhart positivity of generalized snake order polytopes"
+    },
+    "zh": {
+      "contribution": "猜想询问任意广义蛇形偏序集的序多面体，其 Ehrhart 多项式在通常的单项式基底下是否每个系数都非负。问题涵盖包括空词在内的所有有限蛇形词。",
+      "credit": "Eon Lee、Andrés R. Vindas-Meléndez 和 Zhi Wang 在论文第二版第五节第二十九页提出此猜想。原文将蛇形词和偏序集的定义归于 von Bell 等人，并将序多面体构造归于 Stanley。",
+      "motivation": "格多面体在非负整数倍膨胀下的格点数由 Ehrhart 多项式给出。作者在计算广义蛇形偏序集的序多面体时，观察到这种多项式在通常的幂基底下各项系数都非负。",
+      "statement": "取任意 $n\\in\\mathbb Z_{\\ge 0}$ 和任意广义蛇形词 $w=\\varepsilon a_1\\cdots a_n$，其中对每个 $1\\le j\\le n$ 都有 $a_j\\in\\{L,R\\}$。记 $P(w)$ 为相应的广义蛇形偏序集，记 $L(w;t)\\in\\mathbb Q[t]$ 为序多面体 $\\mathcal O(P(w))$ 的 Ehrhart 多项式。它是对每个 $t\\in\\mathbb Z_{\\ge 0}$ 都满足 $L(w;t)=\\#(t\\mathcal O(P(w))\\cap\\mathbb Z^{2n+4})$ 的唯一多项式。\n\n对每个这样的 $w$ 和每个 $k\\in\\mathbb Z_{\\ge 0}$，是否都有 $[t^k]L(w;t)\\ge 0$？",
+      "title": "广义蛇形偏序集的序多面体的 Ehrhart 非负性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-220149-8A53-GeneralizedSnakeOrderPolytopeEhrhartPositivity",
+  "review_scope": {
+    "boundary_cases": "An empty word yields the starting diamond. A dilation by zero contains only the origin. The constant coefficient is included and the coefficients past the coordinate count vanish.",
+    "correspondence": {
+      "conclusion": "The Lean proposition asks whether every ordinary monomial coefficient of the rational Ehrhart polynomial is at least zero.",
+      "correspondence": "Preserving the generating covers is equivalent to preserving the partial order. A dilate point is an admissible integer assignment. Its distinct values and ordered ranks give the binomial counting formula, and equality at every natural input identifies the polynomial.",
+      "definitions": "Definitions Two dot One and Two dot Two determine the words and covers. Subsections Two dot Two and Two dot Three define order polytopes and the counting polynomial, respectively. The frozen target represents the polynomial through ordered coordinate ranks.",
+      "hypotheses": "The word consists of the fixed initial empty symbol followed by any finite list of left or right letters. Each natural coefficient index is included and the rational coefficients use the ordinary order.",
+      "reviewer": "site-review-HAnVxMvaEEROUQowL0T6kB5hjRhqvmqjVPJHfF07ugA",
+      "scope": "The review covers the complete independent positivity conjecture. The paper separately asks a suffix-swap comparison for positive degrees and presents a regular snake case as a step in a proposed proof strategy.",
+      "source_statement": "Conjecture Five dot Two on page twenty-nine of the second arXiv version asks whether all ordinary coefficients of the Ehrhart polynomial of every generalized snake order polytope are nonnegative."
+    },
+    "dependencies": "The target imports Mathlib and defines the word, cover list, and polynomial within the frozen file. The fixed upstream counting declarations corroborate the mathematical correspondence. The original authors supply the conjecture and the geometric definitions.",
+    "domains": "The word length, dilation parameter, and coefficient index range over natural numbers. The coordinates are indexed by the label range of the poset, and coefficients of the Ehrhart polynomial are rational.",
+    "nonvacuity": "Every finite word determines the stipulated polytope, and admissible assignments always exist through the zero assignment. The universal statement concerns the coefficients of these definite polynomials.",
+    "preparer": "site-publication-8ca2ae885429e472efa1d5e5b81f8fbb6b3cdcfc",
+    "reviewer": "site-review-HAnVxMvaEEROUQowL0T6kB5hjRhqvmqjVPJHfF07ugA",
+    "source_sha256": "e1c950731c079c7f78aded76d6651044d2067f382fc7d101fcded9fe7ef4be47",
+    "target_digest": "893c4e3a1cc9ec120c930b557eb30714729788324da906cc73da37fae9a30406"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eon Lee",
+      "Andrés R. Vindas-Meléndez",
+      "Zhi Wang"
+    ],
+    "locator": "Section Five, Conjecture Five dot Two, page twenty-nine.",
+    "path": "README.md",
+    "prior_credit": "Lee, Vindas-Meléndez, and Wang state the conjecture after observing Ehrhart positivity in their computations.",
+    "revision": "8ca2ae885429e472efa1d5e5b81f8fbb6b3cdcfc",
+    "sha256": "e1c950731c079c7f78aded76d6651044d2067f382fc7d101fcded9fe7ef4be47"
+  },
+  "source_digest": "e1c950731c079c7f78aded76d6651044d2067f382fc7d101fcded9fe7ef4be47",
+  "sources": {
+    "README.md": {
+      "sha256": "e1c950731c079c7f78aded76d6651044d2067f382fc7d101fcded9fe7ef4be47"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset Polynomial\n\n/-- The letters following the initial epsilon in a generalized snake word. -/\ninductive GeneralizedSnakeOrder.Letter\n  | L | R\n  deriving DecidableEq\n\n/-- At each step the new covers are recorded with the smaller element first. -/\ndef GeneralizedSnakeOrder.addedCovers :\n    ℕ → Option GeneralizedSnakeOrder.Letter → List GeneralizedSnakeOrder.Letter → List (ℕ × ℕ)\n  | _, _, [] => []\n  | n, previous, a :: rest =>\n    let upper := if previous = none then\n        if a = .L then 2 * n - 1 else 2 * n\n      else if previous = some a then 2 * n else 2 * n - 1\n    [(2 * n + 3, 2 * n + 1), (2 * n + 3, 2 * n + 2), (2 * n + 2, upper)] ++\n      GeneralizedSnakeOrder.addedCovers (n + 1) (some a) rest\n\ndef GeneralizedSnakeOrder.coverLabels (w : List GeneralizedSnakeOrder.Letter) : List (ℕ × ℕ) :=\n  [(1, 0), (2, 0), (3, 1), (3, 2)] ++ GeneralizedSnakeOrder.addedCovers 1 none w\n\n/-- A lattice point using exactly j coordinate values is an order-preserving\nsurjection to j ranks together with a choice of j values from 0 through t.\nThis gives the Ehrhart polynomial in the binomial basis. -/\nnoncomputable def GeneralizedSnakeOrder.polynomialFromCovers (n : ℕ) (labels : List (ℕ × ℕ)) :\n    ℚ[X] :=\n  let d := 2 * n + 3 + 1\n  let edges : List (Fin d × Fin d) :=\n    labels.map fun (a, b) => (Fin.ofNat _ a, Fin.ofNat _ b)\n  ∑ j : Fin (d + 1),\n    C ((Nat.card {f : Fin d → Fin j //\n        (∀ e ∈ edges, f e.1 ≤ f e.2) ∧ Function.Surjective f} : ℚ) /\n        (j.val.factorial : ℚ)) *\n      (descPochhammer ℚ j).comp (X + C 1)\n\nnoncomputable def GeneralizedSnakeOrder.polynomial (w : List GeneralizedSnakeOrder.Letter) : ℚ[X] :=\n  GeneralizedSnakeOrder.polynomialFromCovers w.length (GeneralizedSnakeOrder.coverLabels w)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (w : List GeneralizedSnakeOrder.Letter) (k : ℕ),\n    0 ≤ (GeneralizedSnakeOrder.polynomial w).coeff k\n",
+    "state": "preparing",
+    "target_digest": "893c4e3a1cc9ec120c930b557eb30714729788324da906cc73da37fae9a30406"
+  },
+  "target_id": "proposition"
+}
