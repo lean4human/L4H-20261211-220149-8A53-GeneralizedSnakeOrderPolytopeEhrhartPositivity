@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty list represents the length zero word and the list with one entry gives either of the two allowed words of length one.",
+      "clause": "all-snake-words",
+      "conclusion": "Each list yields exactly the word supplied to the coefficient assertion, and the polynomial definition uses the length of that same list.",
+      "definitions": "The two constructors of Letter give precisely the alphabet of the paper. The fixed initial empty symbol is implicit, and the remaining letters occur in their list order.",
+      "dependencies": "Definition Two dot One on page three supplies the word convention. Letter and List provide its two element alphabet and arbitrary finite length.",
+      "hypotheses": "Every letter lies in the two element alphabet by its type, and the finite list has a natural length. The source allows every ordering of the two letters.",
+      "nonvacuity": "The empty list, each one letter list, and every longer finite list made from the two constructors furnish instances of the universal claim.",
+      "quantifiers": "Definition Two dot One and the conjecture range over every finite length and every word of that length. Universal quantification over lists recovers both choices through the list and its length.",
+      "scope_and_credit": "The fixed empty letter and the two letter alphabet are the conventions used by Lee, Vindas-Meléndez, and Wang for their conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With an empty list, addedCovers returns the empty list. The four initial labels and four initial covers then give the full poset.",
+      "clause": "initial-cover-relations",
+      "conclusion": "The first four pairs of coverLabels encode the initial diamond of Definition Two dot Two with the same order orientation.",
+      "definitions": "Reading each pair from its smaller poset element to its larger one gives the initial covers from one to zero, two to zero, three to one, and three to two.",
+      "dependencies": "Definition Two dot Two on page three supplies the initial diamond. The frozen list of ordered pairs supplies its four generating covers.",
+      "hypotheses": "The initial labels zero through three lie in the label range for every natural length, since the ambient coordinate count starts at four.",
+      "nonvacuity": "The initial diamond has order-preserving assignments, including the constant zero assignment on its four vertices.",
+      "quantifiers": "The construction begins with the same four vertices and four covers for every word, including a word of length zero.",
+      "scope_and_credit": "The initial covers follow the formulation used by Lee, Vindas-Meléndez, and Wang, who cite Definition Three dot Two of von Bell and coauthors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty suffix adds no covers. The first step uses the former minimum three, and the last step introduces the maximal label in the coordinate range.",
+      "clause": "recursive-vertices-and-covers",
+      "conclusion": "The three pairs added at a recursive step are precisely the three covers specified in Definition Two dot Two for that step.",
+      "definitions": "Each step introduces the two successive new labels. The larger new label lies below the former minimum and below the other new label. That other label lies below the chosen attachment.",
+      "dependencies": "Definition Two dot Two on page three specifies both new labels and the three covers. The recursive call advances the index and passes the current letter.",
+      "hypotheses": "A step has a current letter only when the remaining list is nonempty. Each label that it adds is at most the maximal label of the word.",
+      "nonvacuity": "At length one there is one recursive call with a current letter and the three pairs are added to the four starting pairs.",
+      "quantifiers": "The recursion starts with index one and consumes exactly one letter per step, so for a word of length n it visits each index from one through n.",
+      "scope_and_credit": "This recursion transcribes the definition in the source paper and retains both possible attachment cases for arbitrary snake words.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index is at least one whenever subtraction occurs, so the odd label is a valid natural number. At length zero the branch is never reached.",
+      "clause": "attachment-rule",
+      "conclusion": "The two branches for upper yield the odd and even attachment labels of Definition Two dot Two in the same first letter and successive letter cases.",
+      "definitions": "On the first step the left letter selects the odd label and the right letter selects the even label. Later, a switch selects the odd label and a repetition selects the even label.",
+      "dependencies": "The conditional cover in Definition Two dot Two gives all four cases. The recursive Option state supplies the previous letter exactly when required.",
+      "hypotheses": "The initial call has no previous letter. Every recursive call after consuming a letter supplies that letter, so the test for the same letter is exhaustive.",
+      "nonvacuity": "Both branches occur. The two one letter words illustrate the two first step cases, and two letter words illustrate a repetition or a switch.",
+      "quantifiers": "The attachment is selected at every recursive step. Only the current letter is consulted initially, and subsequent steps also use the immediately preceding letter.",
+      "scope_and_credit": "The attachment is governed by the authors’ original rule, including the separate convention for the first letter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal coordinates are admitted, including all zero coordinates. For length zero the ambient cube has four coordinates and uses the initial diamond.",
+      "clause": "order-polytope",
+      "conclusion": "The edge test in the subtype is the order-preservation condition, and the finite rank assignments encode the integer-coordinate conditions of the dilated polytope through its count.",
+      "definitions": "An order polytope is the unit cube restricted by order-preserving coordinate inequalities. Transitivity of the coordinate order extends inequalities on covers to every comparable pair.",
+      "dependencies": "Subsection Two dot Two on page five defines the order polytope. The fixed upstream lattice point correspondence identifies the ordered finite assignments with its integer dilate points.",
+      "hypotheses": "Every generated cover label is already in the range of the coordinate index type. The conversion to finite indices therefore preserves both endpoints.",
+      "nonvacuity": "The zero vector is a point of every order polytope. At rank size one the only assignment is constant and is a surjection.",
+      "quantifiers": "For every word there is one coordinate per label. The Lean subtype requires a weak inequality for every generating cover, for each choice of an assignment.",
+      "scope_and_credit": "The cover inequalities use the same direction as the order polytope definition credited to Stanley in the source paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dilation zero the zero vector is the only point. Zero ranks contribute zero because the domain has at least four coordinates. More ranks than available values give a zero binomial count.",
+      "clause": "ehrhart-counting-polynomial",
+      "conclusion": "The falling factorial composed with the variable plus one, divided by the factorial of the rank size, counts the choices of values at natural inputs. The sum gives the stated lattice counts, which determine the rational polynomial uniquely.",
+      "definitions": "Each admissible integer assignment has an ordered set of distinct values and a surjective rank map preserving every cover. A rank map with a given image size combines with a choice of that many values from zero through the dilation parameter.",
+      "dependencies": "Subsection Two dot Three on pages five and six defines the count. The fixed upstream card assignments, Ehrhart equals assignments, and count polynomial evaluation declarations establish the count model.",
+      "hypotheses": "An integer point in the dilation has coordinates between zero and the dilation parameter, inclusive. Its weak inequalities survive compression to ordered ranks and expansion through the chosen values.",
+      "nonvacuity": "For every natural dilation the zero integer assignment is admissible. Every finite word supplies a finite count and a polynomial defined by the finite sum.",
+      "quantifiers": "For each word, evaluation agrees with the lattice-point count for every natural dilation. The sum ranges over all possible sizes of the ordered image, from zero through the number of coordinates.",
+      "scope_and_credit": "The paper defines the Ehrhart polynomial by its values. The ordered rank expansion is an equivalent model of that same polynomial, supported by the fixed Trureturing counting lemmas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is included and equals one by evaluation at zero. Coefficients above the number of coordinates vanish, so quantifying over all natural indices is equivalent to requiring nonnegativity of the polynomial coefficients.",
+      "clause": "nonnegative-ordinary-coefficients",
+      "conclusion": "The inequality compares zero on the left with the ordinary coefficient on the right, expressing the paper’s requirement that every coefficient be nonnegative.",
+      "definitions": "The coefficient is taken in the ordinary monomial expansion of the Ehrhart polynomial. Lean Polynomial dot coeff returns the coefficient of the indicated power.",
+      "dependencies": "The correspondence relies on the lattice-count model and ordinary coefficient extraction. The finite counting sum provides the polynomial to which the conjecture is applied.",
+      "hypotheses": "Each word has the prescribed snake order polytope and associated counting polynomial. The coefficient is compared with rational zero.",
+      "nonvacuity": "The coefficient property applies to an actual nonzero polynomial for every word, with constant coefficient one and potentially several other coefficients.",
+      "quantifiers": "The conclusion quantifies over every generalized snake word and every natural coefficient index. There is no condition on the length or on the index.",
+      "scope_and_credit": "Conjecture Five dot Two is due to Eon Lee, Andrés R. Vindas-Meléndez, and Zhi Wang. Their separately stated Conjecture Five dot Three concerns the change of coefficients under a suffix swap.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "643449f8bacaca0d9c7cd62f4c4e58db265e8ac33295221f2027367af1065b2a",
+  "repository": "lean4human/L4H-20261211-220149-8A53-GeneralizedSnakeOrderPolytopeEhrhartPositivity",
+  "reviewer_operation": "site-review-HAnVxMvaEEROUQowL0T6kB5hjRhqvmqjVPJHfF07ugA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven anchored clauses account for the original conjecture in full. They translate the whole word domain, the initial and recursive covers including both branches, the order polytope, the lattice point evaluation identity, and the ordinary coefficient inequality for every word and degree. The frozen declaration uses the identical count polynomial, with the empty word and constant coefficient included.",
+  "source_digest": "e1c950731c079c7f78aded76d6651044d2067f382fc7d101fcded9fe7ef4be47",
+  "target_id": "proposition"
+}
